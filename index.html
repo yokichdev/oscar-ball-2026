@@ -50,19 +50,16 @@
     nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
     nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
     nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
-    .hero { display: grid; align-items: center; min-height: calc(100svh - var(--header-height)); padding-block: clamp(2rem, 5vw, 4rem); }
+    .hero { display: grid; align-items: center; padding-block: clamp(1.75rem, 3.8vw, 3.5rem); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
     .hero h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: .96; letter-spacing: -.068em; }
     .hero h1 em { display: block; margin-top: .18em; font-size: .88em; font-weight: 400; letter-spacing: -.05em; color: #fff0d3; }
-    .date { display: block; margin-bottom: 1.3rem; font-size: clamp(.86rem, 1.3vw, 1rem); letter-spacing: .11em; text-transform: uppercase; }
-    .hero p { margin-top: 1.6rem; color: #f1dfd4; max-width: 32ch; font-size: clamp(1rem, 1.65vw, 1.2rem); }
-    .hero p span { display: block; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 50px; margin-top: 1.7rem; padding: .7rem 1.1rem; border: 1px solid var(--gold); background: var(--gold); color: var(--wine); font-size: .94rem; font-weight: 700; text-decoration: none; transition: background .15s, transform .15s; }
-    @media (hover: hover) and (pointer: fine) {
-      .button:hover { background: #fae4b7; transform: translateY(-2px); }
-    }
-    .button:active { transform: translateY(1px); }
-    .poster { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; max-height: 72svh; border: 1px solid #a87c66; background: #571729; }
+    .hero-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: clamp(.9rem, 2vw, 1.4rem); }
+    .date { font-size: clamp(.86rem, 1.3vw, 1rem); letter-spacing: .09em; text-transform: uppercase; }
+    .hero-venue { color: #f1dfd4; font-size: .9rem; }
+    .hero-intro { max-width: 47ch; margin-top: clamp(1rem, 2.5vw, 1.75rem); color: #f1dfd4; font-size: clamp(1rem, 1.5vw, 1.125rem); }
+    .hero-intro p + p { margin-top: .6rem; }
+    .poster { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; max-height: min(68svh, 36rem); border: 1px solid #a87c66; background: #571729; }
     .poster img { display: block; width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; filter: sepia(.24); }
     .poster::after { content: ""; position: absolute; inset: 10px; border: 1px solid #eed29b66; pointer-events: none; }
     .chapter { padding-block: clamp(1.25rem, 2vw, 2rem) clamp(1.5rem, 3vw, 2.5rem); }
@@ -81,12 +78,10 @@
     .footer-row p { font-size: .85rem; }
     @media (max-width: 760px) {
       .hero-grid, .chapter-grid { grid-template-columns: minmax(0, 1fr); }
-      .hero { min-height: auto; }
       .hero h1 { font-size: clamp(3.2rem, 12vw, 5.4rem); }
       .poster { aspect-ratio: 1.05; max-height: none; }
       .poster img { object-position: center 44%; }
       .bar { min-height: 3.65rem; }
-      .button { width: 100%; }
     }
     @media (max-width: 640px) {
       :root { --header-height: 5.75rem; }
@@ -108,7 +103,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .button:hover, .button:active { transform: none; }
     }
   </style>
 </head>
@@ -128,25 +122,22 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" data-enter aria-labelledby="title">
+    <section id="home" class="hero" data-enter aria-labelledby="title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <time class="date" datetime="2026-12-25">25 декабря 2026</time>
+          <div class="hero-facts">
+            <time class="date" datetime="2026-12-25">25 декабря 2026</time>
+            <span class="hero-venue">Холл второго этажа</span>
+          </div>
           <h1 id="title">Бал в стиле <em>«Оскара»</em></h1>
-          <a class="button" href="#home">О бале <span aria-hidden="true">↓</span></a>
+          <div class="hero-intro">
+            <p>Добро пожаловать на бал! Вас ждёт особенный вечер, наполненный элегантностью, музыкой и атмосферой настоящей голливудской церемонии. Почувствуйте себя звёздами красной дорожки!</p>
+            <p>Чтобы вечер прошёл красиво и незабываемо, ознакомьтесь с правилами нашего бала.</p>
+          </div>
         </div>
         <figure class="poster">
           <img src="hero.jpg" alt="Карл Леммле со статуэткой «Оскара», 1930 год" width="1000" height="1279" fetchpriority="high">
         </figure>
-      </div>
-    </section>
-    <section id="home" class="chapter chapter-alt" aria-labelledby="home-title">
-      <div class="wrap chapter-grid">
-        <h2 id="home-title">Добро пожаловать на бал!</h2>
-        <div class="chapter-copy">
-          <p>Вас ждёт особенный вечер, наполненный элегантностью, музыкой и атмосферой настоящей голливудской церемонии. Почувствуйте себя звёздами красной дорожки!</p>
-          <p>Чтобы вечер прошёл красиво и незабываемо, ознакомьтесь с правилами нашего бала.</p>
-        </div>
       </div>
     </section>
     <section id="dress" class="chapter" aria-labelledby="dress-title">
