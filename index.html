@@ -43,7 +43,7 @@
     .bar, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
     .bar { min-height: 4.5rem; border-bottom: 1px solid #6f4850; }
     .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: .79rem; letter-spacing: .11em; font-weight: 650; text-decoration: none; white-space: nowrap; }
-    .brand span { margin-right: .55rem; font-size: 1.13rem; }
+    .brand-mark { flex: 0 0 auto; width: 29px; height: 36px; margin-right: .45rem; }
     nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
     nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
     nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -110,7 +110,10 @@
   <a class="skip" href="#main">К содержанию</a>
   <header class="masthead">
     <div class="wrap bar">
-      <a class="brand" href="#top"><span aria-hidden="true">✦</span>Школа №429</a>
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 124 155" aria-hidden="true" focusable="false"><use href="school-429.svg#falcon" width="124" height="155"/></svg>
+        Школа №429
+      </a>
       <nav aria-label="Разделы сайта">
         <a href="#program">Программа</a>
         <a href="#teachers">Руководителям</a>
