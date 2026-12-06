@@ -43,7 +43,7 @@
     .bar, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
     .bar { min-height: 4.5rem; border-bottom: 1px solid #6f4850; }
     .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: .79rem; letter-spacing: .11em; font-weight: 650; text-decoration: none; white-space: nowrap; }
-    .brand-mark { flex: 0 0 auto; width: 29px; height: 36px; margin-right: .45rem; }
+    .brand-mark { flex: 0 0 auto; width: 37px; height: 46px; margin-right: .45rem; }
     nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
     nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
     nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -68,12 +68,13 @@
     .lead { max-width: 49ch; font-size: clamp(1.08rem, 2vw, 1.3rem); color: var(--muted); }
     .lead + .lead { margin-top: 1rem; }
     .program { background: #eedfca; }
-    .program ol { list-style: none; padding: 0; margin: 0; }
-    .program li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .85rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+    .program ul { list-style: none; padding: 0; margin: 0; }
+    .program li { padding-block: 1.5rem; border-top: 1px solid var(--line); }
     .program li:last-child { border-bottom: 1px solid var(--line); }
     .program li p { margin-top: .6rem; max-width: 52ch; color: var(--muted); }
-    .number { color: var(--red); font-size: .83rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
     .teachers { border-top: 1px solid var(--line); }
+    .teachers h2 { font-size: clamp(2rem, 4.1vw, 3.8rem); overflow-wrap: anywhere; }
     .teachers strong { color: var(--red); }
     .statement { max-width: 49ch; font-size: clamp(1.2rem, 2.45vw, 1.75rem); line-height: 1.45; }
     .footer-row { min-height: 5.5rem; padding-block: .6rem; }
@@ -87,14 +88,18 @@
       .bar { min-height: 3.65rem; }
       .button { width: 100%; }
     }
+    @media (max-width: 420px) {
+      .bar { flex-wrap: wrap; gap: 0 .6rem; }
+    }
     @media (max-width: 365px) {
-      .bar { flex-wrap: wrap; gap: 0 1rem; }
       .hero h1 { font-size: 2.9rem; }
-      .program li { grid-template-columns: 1.6rem minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .chapter.is-arriving > .wrap { animation: headline-in .55s ease-out both; }
+      .chapter:focus-within > .wrap { animation: none; }
       [data-enter] .hero-copy { animation: headline-in .65s ease-out both; }
-      @keyframes headline-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      @keyframes headline-in { from { opacity: .46; transform: translateY(10px); } to { opacity: 1; transform: none; } }
       @supports (animation-timeline: view()) {
         .statement strong { animation: cue-ink linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
         @keyframes cue-ink { from { color: var(--ink); } to { color: var(--red); } }
@@ -111,7 +116,7 @@
   <header class="masthead">
     <div class="wrap bar">
       <a class="brand" href="#top">
-        <svg class="brand-mark" viewBox="0 0 124 155" aria-hidden="true" focusable="false"><use href="school-429.svg?v=6d709a9#falcon" width="124" height="155"/></svg>
+        <svg class="brand-mark" viewBox="0 0 124 155" aria-hidden="true" focusable="false"><use href="school-429.svg?v=0f5a5ff#falcon" width="124" height="155"/></svg>
         Школа №429
       </a>
       <nav aria-label="Разделы сайта">
@@ -145,12 +150,12 @@
     <section id="program" class="chapter program" aria-labelledby="program-title">
       <div class="wrap chapter-grid">
         <div><p class="eyebrow">Памятка гостям</p><h2 id="program-title">Программа бала</h2></div>
-        <ol>
-          <li><span class="number" aria-hidden="true">01</span><div><h3>Танцы</h3><p>На балу танцуют все. Кавалеры приглашают дам на танец, а приглашение можно вежливо отклонить.</p></div></li>
-          <li><span class="number" aria-hidden="true">02</span><div><h3>Дресс-код и манеры</h3><p>Поддерживайте «игровой статус» бала: нарядная аккуратная одежда, осанка и уважительное общение.</p></div></li>
-          <li><span class="number" aria-hidden="true">03</span><div><h3>Сценки по фильмам</h3><p>Если от вашего класса идёт несколько человек, подготовьте сценку на 1–2 минуты. Один из известных фильмов и номинация достанутся вам по жеребьёвке.</p></div></li>
-          <li><span class="number" aria-hidden="true">04</span><div><h3>Вручение «Оскара»</h3><p>За выступление можно получить школьный «Оскар» в выпавшей номинации. Вручение наград завершит вечер.</p></div></li>
-        </ol>
+        <ul role="list">
+          <li><h3>Танцы</h3><p>На балу танцуют все. Кавалеры приглашают дам на танец, а приглашение можно вежливо отклонить.</p></li>
+          <li><h3>Дресс-код и манеры</h3><p>Поддерживайте «игровой статус» бала: нарядная аккуратная одежда, осанка и уважительное общение.</p></li>
+          <li><h3>Сценки по фильмам</h3><p>Если от вашего класса идёт несколько человек, подготовьте сценку на 1–2 минуты. Один из известных фильмов и номинация достанутся вам по жеребьёвке.</p></li>
+          <li><h3>Вручение «Оскара»</h3><p>За выступление можно получить школьный «Оскар» в выпавшей номинации. Вручение наград завершит вечер.</p></li>
+        </ul>
       </div>
     </section>
     <section id="teachers" class="chapter teachers" data-moment="word-highlight" aria-labelledby="teachers-title">
@@ -166,5 +171,18 @@
       <a href="#top">Наверх <span aria-hidden="true">&nbsp;↑</span></a>
     </div>
   </footer>
+  <script>
+    if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const appearances = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-arriving');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.chapter').forEach(section => appearances.observe(section));
+    }
+  </script>
 </body>
 </html>
