@@ -43,7 +43,7 @@
     .skip:focus { transform: none; }
     .masthead, .hero, footer { background: var(--wine); color: var(--gold); }
     .masthead { position: sticky; inset-block-start: 0; z-index: 4; }
-    .bar, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
     .bar { min-height: 4.5rem; border-bottom: 1px solid #6f4850; }
     .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: .79rem; letter-spacing: .11em; font-weight: 650; text-decoration: none; white-space: nowrap; }
     .brand-mark { flex: 0 0 auto; width: 37px; height: 46px; margin-right: .45rem; }
@@ -72,10 +72,20 @@
     .chapter-copy li + li { margin-top: .25rem; }
     .chapter-copy .gold { margin-top: 1.25rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--red); color: var(--red); }
     .chapter-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--red); text-underline-offset: .25em; }
-    .info-content, .footer-row { padding-inline: clamp(1rem, 4.5vw, 4.5rem); }
-    .info-content h2 { margin-bottom: clamp(1rem, 2.5vw, 2rem); }
-    .info-content .chapter-copy { max-width: none; }
-    .footer-row { min-height: 5.5rem; padding-block: 1.25rem 5rem; }
+    .footer-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .5rem clamp(1rem, 4vw, 3rem);
+      padding: 1rem max(7.5rem, env(safe-area-inset-right)) 1rem clamp(1rem, 4.5vw, 4.5rem);
+    }
+    .footer-tagline { justify-self: center; text-align: center; }
+    .footer-credit { justify-self: end; max-width: 29ch; }
+    @media (max-width: 760px) {
+      .footer-row { grid-template-columns: minmax(0, 1fr); padding: 1rem 1rem 3.75rem; }
+      .footer-tagline, .footer-credit { justify-self: start; text-align: start; }
+      .footer-credit { max-width: none; }
+    }
     .back-to-top {
       position: fixed;
       z-index: 3;
@@ -217,7 +227,7 @@
       </div>
     </section>
     <section id="info" class="chapter" aria-labelledby="info-title">
-      <div class="info-content">
+      <div class="wrap chapter-grid">
         <h2 id="info-title">Больше информации</h2>
         <div class="chapter-copy">
           <h3>Когда проходит бал?</h3>
@@ -254,7 +264,9 @@
   </main>
   <footer>
     <div class="footer-row">
-      <p>Школа №429 · 2026<br>Один вечер. Множество звёзд. Одна красная дорожка.<br><a href="https://commons.wikimedia.org/wiki/File:Carl_Laemmle_holding_an_Oscar_trophy,_1930_Retouched.jpg">Фото из архива Калифорнийского университета</a></p>
+      <p>Школа №429 · 2026</p>
+      <p class="footer-tagline">Один вечер. Множество звёзд. Одна красная дорожка.</p>
+      <a class="footer-credit" href="https://commons.wikimedia.org/wiki/File:Carl_Laemmle_holding_an_Oscar_trophy,_1930_Retouched.jpg">Фото из архива Калифорнийского университета</a>
       <noscript><a href="#top">Наверх ↑</a></noscript>
     </div>
   </footer>
