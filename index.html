@@ -17,6 +17,7 @@
   <style>
     :root {
       color-scheme: light;
+      --header-height: 4.5rem;
       --wine: #280d15;
       --red: #742439;
       --gold: #eed29b;
@@ -29,6 +30,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: calc(var(--header-height) + .75rem); }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
     h1, h2, h3, p, dl, dd, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; }
@@ -37,9 +39,10 @@
     a { color: inherit; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
     .wrap { width: min(100% - clamp(2rem, 9vw, 9rem), 76rem); margin-inline: auto; }
-    .skip { position: absolute; z-index: 3; left: 1rem; top: 1rem; padding: .65rem 1rem; background: var(--paper); color: var(--ink); transform: translateY(-180%); }
+    .skip { position: fixed; z-index: 5; left: 1rem; top: 1rem; padding: .65rem 1rem; background: var(--paper); color: var(--ink); transform: translateY(-180%); }
     .skip:focus { transform: none; }
     .masthead, .hero, footer { background: var(--wine); color: var(--gold); }
+    .masthead { position: sticky; inset-block-start: 0; z-index: 4; }
     .bar, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
     .bar { min-height: 4.5rem; border-bottom: 1px solid #6f4850; }
     .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: .79rem; letter-spacing: .11em; font-weight: 650; text-decoration: none; white-space: nowrap; }
@@ -47,7 +50,7 @@
     nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
     nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
     nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
-    .hero { display: grid; align-items: center; min-height: calc(100svh - 4.5rem); padding-block: clamp(2rem, 5vw, 4rem); }
+    .hero { display: grid; align-items: center; min-height: calc(100svh - var(--header-height)); padding-block: clamp(2rem, 5vw, 4rem); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
     .hero h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: .96; letter-spacing: -.068em; }
     .hero h1 em { display: block; margin-top: .18em; font-size: .88em; font-weight: 400; letter-spacing: -.05em; color: #fff0d3; }
@@ -86,7 +89,11 @@
       .button { width: 100%; }
     }
     @media (max-width: 640px) {
-      .bar { flex-wrap: wrap; gap: 0 .6rem; }
+      :root { --header-height: 5.75rem; }
+      .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .brand { justify-self: start; }
+      .bar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+      .bar nav a { justify-content: center; padding-inline: .2rem; text-align: center; line-height: 1.25; }
     }
     @media (max-width: 365px) {
       .hero h1 { font-size: 2.9rem; }
@@ -240,6 +247,17 @@
     </div>
   </footer>
   <script>
+    const masthead = document.querySelector('.masthead');
+    const syncHeaderHeight = () => {
+      const height = Math.ceil(masthead.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--header-height', height + 'px');
+    };
+    syncHeaderHeight();
+
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(syncHeaderHeight).observe(masthead);
+    }
+
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const appearances = new IntersectionObserver((entries, observer) => {
         for (const entry of entries) {
