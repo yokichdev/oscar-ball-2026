@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" role="img" aria-labelledby="title">
+  <title id="title">Школа №429 «Соколиная гора» — версия для Зимнего бала</title>
+  <desc>Цветовая адаптация эмблемы с официального сайта школы https://429.mskobr.ru/.</desc>
+  <defs>
+    <symbol id="falcon" viewBox="0 0 124 155">
+      <path d="M5 109C14 84 39 52 62 29C74 17 85 10 92 11C106 12 113 35 115 68C119 103 115 124 101 133C81 147 40 146 16 136C5 131 1 124 5 109Z" fill="#742439"/>
+      <g fill="none" stroke="#eed29b" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25 136C42 93 58 59 68 35C75 16 63 8 51 3C58 0 67 0 74 5C77 7 80 10 82 14"/>
+        <path d="M49 4C60 11 67 18 68 29"/>
+        <path d="M25 136C42 125 66 103 82 79C95 61 95 43 85 36C77 30 68 37 61 46C50 59 42 79 37 99"/>
+        <path d="M30 151C46 135 71 116 89 91C102 73 105 59 98 50C89 39 75 54 68 65C52 89 40 117 30 151Z"/>
+        <path d="M49 144C54 127 61 110 68 100C73 92 80 91 81 97C83 106 75 118 68 128L63 142"/>
+      </g>
+    </symbol>
+  </defs>
+  <rect width="260" height="320" rx="18" fill="#280d15"/>
+  <use href="#falcon" x="48" y="24" width="164" height="205"/>
+  <g text-anchor="middle" fill="#eed29b" font-family="system-ui, sans-serif">
+    <text x="130" y="263" font-size="25" font-weight="700">ШКОЛА №429</text>
+    <text x="130" y="289" font-size="16">«Соколиная гора»</text>
+  </g>
+</svg>
