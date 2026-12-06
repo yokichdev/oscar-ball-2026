@@ -50,13 +50,11 @@
     nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
     nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
     nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
-    .hero { display: grid; align-items: center; padding-block: clamp(1.75rem, 3.8vw, 3.5rem); }
+    .hero { display: grid; align-items: center; min-block-size: calc(100svh - var(--header-height)); min-block-size: calc(100dvh - var(--header-height)); padding-block: clamp(1.75rem, 3.8vw, 3.5rem); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
     .hero h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: .96; letter-spacing: -.068em; }
     .hero h1 em { display: block; margin-top: .18em; font-size: .88em; font-weight: 400; letter-spacing: -.05em; color: #fff0d3; }
-    .hero-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: clamp(.9rem, 2vw, 1.4rem); }
-    .date { font-size: clamp(.86rem, 1.3vw, 1rem); letter-spacing: .09em; text-transform: uppercase; }
-    .hero-venue { color: #f1dfd4; font-size: .9rem; }
+    .date { display: block; margin-bottom: clamp(.9rem, 2vw, 1.4rem); font-size: clamp(.86rem, 1.3vw, 1rem); letter-spacing: .09em; text-transform: uppercase; }
     .hero-intro { max-width: 47ch; margin-top: clamp(1rem, 2.5vw, 1.75rem); color: #f1dfd4; font-size: clamp(1rem, 1.5vw, 1.125rem); }
     .hero-intro p + p { margin-top: .6rem; }
     .poster { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; max-height: min(68svh, 36rem); border: 1px solid #a87c66; background: #571729; }
@@ -125,10 +123,7 @@
     <section id="home" class="hero" data-enter aria-labelledby="title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="hero-facts">
-            <time class="date" datetime="2026-12-25">25 декабря 2026</time>
-            <span class="hero-venue">Холл второго этажа</span>
-          </div>
+          <time class="date" datetime="2026-12-25">25 декабря 2026</time>
           <h1 id="title">Бал в стиле <em>«Оскара»</em></h1>
           <div class="hero-intro">
             <p>Добро пожаловать на бал! Вас ждёт особенный вечер, наполненный элегантностью, музыкой и атмосферой настоящей голливудской церемонии. Почувствуйте себя звёздами красной дорожки!</p>
