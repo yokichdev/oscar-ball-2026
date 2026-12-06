@@ -362,9 +362,15 @@
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
       const end = hash === '#top' ? 0 : Math.min(maxScroll, Math.max(0, start + target.getBoundingClientRect().top - headerHeight));
       if (location.hash !== hash) history.pushState(null, '', hash);
-      const focusTarget = hash === '#top' ? masthead.querySelector('.brand') : target.querySelector('h2') || target;
-      if (focusTarget !== masthead.querySelector('.brand')) focusTarget.setAttribute('tabindex', '-1');
-      focusTarget.focus({ preventScroll: true });
+      const pointerActivation = event.detail > 0 || ['mouse', 'touch', 'pen'].includes(event.pointerType);
+      if (hash === '#top' && pointerActivation) {
+        link.blur();
+      } else {
+        const brand = masthead.querySelector('.brand');
+        const focusTarget = hash === '#top' ? brand : target.querySelector('h2') || target;
+        if (focusTarget !== brand) focusTarget.setAttribute('tabindex', '-1');
+        focusTarget.focus({ preventScroll: true });
+      }
 
       if (Math.abs(end - start) < 1) return;
       const duration = Math.min(1150, Math.max(480, 380 + Math.abs(end - start) * .26));
