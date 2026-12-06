@@ -30,7 +30,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: var(--header-height); }
+    html { scroll-padding-block: var(--header-height) 4.5rem; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
     h1, h2, h3, p, dl, dd, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; }
@@ -72,7 +72,32 @@
     .chapter-copy li + li { margin-top: .25rem; }
     .chapter-copy .gold { margin-top: 1.25rem; padding-inline-start: 1rem; border-inline-start: 2px solid var(--red); color: var(--red); }
     .chapter-back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; color: var(--red); text-underline-offset: .25em; }
-    .footer-row { min-height: 5.5rem; padding-block: .6rem; }
+    .info-content, .footer-row { padding-inline: clamp(1rem, 4.5vw, 4.5rem); }
+    .info-content h2 { margin-bottom: clamp(1rem, 2.5vw, 2rem); }
+    .info-content .chapter-copy { max-width: none; }
+    .footer-row { min-height: 5.5rem; padding-block: 1.25rem 5rem; }
+    .back-to-top {
+      position: fixed;
+      z-index: 3;
+      inset-inline-end: max(1rem, env(safe-area-inset-right));
+      inset-block-end: max(1rem, env(safe-area-inset-bottom));
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      padding: .55rem .85rem;
+      border: 1px solid var(--gold);
+      background: var(--wine);
+      color: var(--gold);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .back-to-top[hidden] { display: none; }
+    .back-to-top:hover { background: var(--red); }
+    .back-to-top:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
     .footer-row p { font-size: .85rem; }
     @media (max-width: 760px) {
       .hero-grid, .chapter-grid { grid-template-columns: minmax(0, 1fr); }
@@ -192,7 +217,7 @@
       </div>
     </section>
     <section id="info" class="chapter" aria-labelledby="info-title">
-      <div class="wrap chapter-grid">
+      <div class="info-content">
         <h2 id="info-title">Больше информации</h2>
         <div class="chapter-copy">
           <h3>Когда проходит бал?</h3>
@@ -228,21 +253,36 @@
     </section>
   </main>
   <footer>
-    <div class="wrap footer-row">
+    <div class="footer-row">
       <p>Школа №429 · 2026<br>Один вечер. Множество звёзд. Одна красная дорожка.<br><a href="https://commons.wikimedia.org/wiki/File:Carl_Laemmle_holding_an_Oscar_trophy,_1930_Retouched.jpg">Фото из архива Калифорнийского университета</a></p>
-      <a href="#top">Наверх <span aria-hidden="true">&nbsp;↑</span></a>
+      <noscript><a href="#top">Наверх ↑</a></noscript>
     </div>
   </footer>
+  <a class="back-to-top" href="#top" hidden>Наверх <span aria-hidden="true">↑</span></a>
   <script>
     const masthead = document.querySelector('.masthead');
+    const hero = document.querySelector('.hero');
+    const backToTop = document.querySelector('.back-to-top');
+    const syncBackToTop = () => {
+      backToTop.hidden = hero.getBoundingClientRect().bottom > masthead.getBoundingClientRect().bottom;
+    };
     const syncHeaderHeight = () => {
       const height = masthead.getBoundingClientRect().height;
       document.documentElement.style.setProperty('--header-height', height + 'px');
     };
-    syncHeaderHeight();
+    const syncLayout = () => {
+      syncHeaderHeight();
+      syncBackToTop();
+    };
+    syncLayout();
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
 
     if ('ResizeObserver' in window) {
-      new ResizeObserver(syncHeaderHeight).observe(masthead);
+      const resize = new ResizeObserver(syncLayout);
+      resize.observe(masthead);
+      resize.observe(hero);
+    } else {
+      window.addEventListener('resize', syncLayout);
     }
 
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
