@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#280d15">
+  <title>Зимний бал «Кинофестиваль» · Школа №429</title>
+  <meta name="description" content="25 декабря 2026 года. Зимний бал для 8–11 классов школы №429: танцы, сценки по фильмам и вручение «Оскара».">
+  <meta property="og:title" content="Зимний бал «Кинофестиваль» · Школа №429">
+  <meta property="og:description" content="25 декабря 2026 года · Танцы, сценки по фильмам и вручение «Оскара».">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://yokichdev.github.io/oscar-ball-2026/hero.jpg">
+  <style>
+    :root {
+      color-scheme: light;
+      --wine: #280d15;
+      --red: #742439;
+      --gold: #eed29b;
+      --paper: #f7eedf;
+      --ink: #321622;
+      --muted: #68524f;
+      --line: #c9ab91;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+    h1, h2, h3, p, dl, dd, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; }
+    h2 { font-size: clamp(2.6rem, 6vw, 5.2rem); letter-spacing: -.05em; text-wrap: balance; }
+    h3 { font-size: clamp(1.7rem, 3.2vw, 2.85rem); letter-spacing: -.035em; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(100% - clamp(2rem, 9vw, 9rem), 76rem); margin-inline: auto; }
+    .skip { position: absolute; z-index: 3; left: 1rem; top: 1rem; padding: .65rem 1rem; background: var(--paper); color: var(--ink); transform: translateY(-180%); }
+    .skip:focus { transform: none; }
+    .masthead, .hero, footer { background: var(--wine); color: var(--gold); }
+    .bar, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
+    .bar { min-height: 4.5rem; border-bottom: 1px solid #6f4850; }
+    .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: .79rem; letter-spacing: .11em; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .brand span { margin-right: .55rem; font-size: 1.13rem; }
+    nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.15rem); }
+    nav a, .footer-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: .86rem; text-decoration: none; }
+    nav a:hover, .footer-row a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .hero { display: grid; align-items: center; min-height: calc(100svh - 4.5rem); padding-block: clamp(2rem, 5vw, 4rem); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+    .hero h1 { font-size: clamp(3.35rem, 7.3vw, 7.1rem); line-height: .96; letter-spacing: -.068em; }
+    .hero h1 em { display: block; margin-top: .18em; font-size: .55em; font-weight: 400; letter-spacing: -.05em; color: #fff0d3; }
+    .date { display: block; margin-bottom: 1.3rem; font-size: clamp(.86rem, 1.3vw, 1rem); letter-spacing: .11em; text-transform: uppercase; }
+    .hero p { margin-top: 1.6rem; color: #f1dfd4; max-width: 32ch; font-size: clamp(1rem, 1.65vw, 1.2rem); }
+    .hero p span { display: block; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; min-height: 50px; margin-top: 1.7rem; padding: .7rem 1.1rem; border: 1px solid var(--gold); background: var(--gold); color: var(--wine); font-size: .94rem; font-weight: 700; text-decoration: none; transition: background .15s, transform .15s; }
+    @media (hover: hover) and (pointer: fine) {
+      .button:hover { background: #fae4b7; transform: translateY(-2px); }
+    }
+    .button:active { transform: translateY(1px); }
+    .poster { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; max-height: 72svh; border: 1px solid #a87c66; background: #571729; }
+    .poster img { display: block; width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; filter: sepia(.24); }
+    .poster::after { content: ""; position: absolute; inset: 10px; border: 1px solid #eed29b66; pointer-events: none; }
+    .chapter { padding-block: clamp(3.75rem, 10vw, 9rem); }
+    .chapter-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: clamp(1.5rem, 8vw, 8rem); align-items: start; }
+    .eyebrow { margin-bottom: .85rem; color: var(--red); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .lead { max-width: 49ch; font-size: clamp(1.08rem, 2vw, 1.3rem); color: var(--muted); }
+    .lead + .lead { margin-top: 1rem; }
+    .program { background: #eedfca; }
+    .program ol { list-style: none; padding: 0; margin: 0; }
+    .program li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .85rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+    .program li:last-child { border-bottom: 1px solid var(--line); }
+    .program li p { margin-top: .6rem; max-width: 52ch; color: var(--muted); }
+    .number { color: var(--red); font-size: .83rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .teachers { border-top: 1px solid var(--line); }
+    .teachers strong { color: var(--red); }
+    .statement { max-width: 49ch; font-size: clamp(1.2rem, 2.45vw, 1.75rem); line-height: 1.45; }
+    .footer-row { min-height: 5.5rem; padding-block: .6rem; }
+    .footer-row p { font-size: .85rem; }
+    @media (max-width: 760px) {
+      .hero-grid, .chapter-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { min-height: auto; }
+      .hero h1 { font-size: clamp(3.2rem, 12vw, 5.4rem); }
+      .poster { aspect-ratio: 1.05; max-height: none; }
+      .poster img { object-position: center 44%; }
+      .bar { min-height: 3.65rem; }
+      .button { width: 100%; }
+    }
+    @media (max-width: 365px) {
+      .bar { flex-wrap: wrap; gap: 0 1rem; }
+      .hero h1 { font-size: 2.9rem; }
+      .program li { grid-template-columns: 1.6rem minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-enter] .hero-copy { animation: headline-in .65s ease-out both; }
+      @keyframes headline-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      @supports (animation-timeline: view()) {
+        .statement strong { animation: cue-ink linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+        @keyframes cue-ink { from { color: var(--ink); } to { color: var(--red); } }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .button:hover, .button:active { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span aria-hidden="true">✦</span>Школа №429</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#program">Программа</a>
+        <a href="#teachers">Руководителям</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" data-enter aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <time class="date" datetime="2026-12-25">25 декабря 2026</time>
+          <h1 id="title">Зимний бал <em>«Кинофестиваль»</em></h1>
+          <p>Для учеников 8–11 классов <span>Школа №429, холл второго этажа</span></p>
+          <a class="button" href="#program">Смотреть программу <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="poster">
+          <img src="hero.jpg" alt="Карл Леммле со статуэткой «Оскара», 1930 год" width="1000" height="1279" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="about-title">
+      <div class="wrap chapter-grid">
+        <div><p class="eyebrow">О вечере</p><h2 id="about-title">Традиция нашей школы</h2></div>
+        <div>
+          <p class="lead">Зимний бал — одна из традиций, которые мы бережно продолжаем. В этом году ученики 10 «В» взяли на себя подготовку и проведение бала и выбрали тему «Кинофестиваль».</p>
+        </div>
+      </div>
+    </section>
+    <section id="program" class="chapter program" aria-labelledby="program-title">
+      <div class="wrap chapter-grid">
+        <div><p class="eyebrow">Памятка гостям</p><h2 id="program-title">Программа бала</h2></div>
+        <ol>
+          <li><span class="number" aria-hidden="true">01</span><div><h3>Танцы</h3><p>На балу танцуют все. Кавалеры приглашают дам на танец, а приглашение можно вежливо отклонить.</p></div></li>
+          <li><span class="number" aria-hidden="true">02</span><div><h3>Дресс-код и манеры</h3><p>Поддерживайте «игровой статус» бала: нарядная аккуратная одежда, осанка и уважительное общение.</p></div></li>
+          <li><span class="number" aria-hidden="true">03</span><div><h3>Сценки по фильмам</h3><p>Если от вашего класса идёт несколько человек, подготовьте сценку на 1–2 минуты. Один из известных фильмов и номинация достанутся вам по жеребьёвке.</p></div></li>
+          <li><span class="number" aria-hidden="true">04</span><div><h3>Вручение «Оскара»</h3><p>За выступление можно получить школьный «Оскар» в выпавшей номинации. Вручение наград завершит вечер.</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <section id="teachers" class="chapter teachers" data-moment="word-highlight" aria-labelledby="teachers-title">
+      <div class="wrap chapter-grid">
+        <h2 id="teachers-title">Классным руководителям</h2>
+        <p class="statement mo-wh__text">Пожалуйста, обсудите с ребятами правила бала заранее. Договоримся <strong>играть честно</strong>: участвовать в танцах, соблюдать этикет и поддерживать выступающих.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <p>Школа №429 · Зимний бал 2026<br><a href="https://commons.wikimedia.org/wiki/File:Carl_Laemmle_holding_an_Oscar_trophy,_1930_Retouched.jpg">Фото: Los Angeles Times / UCLA Library</a></p>
+      <a href="#top">Наверх <span aria-hidden="true">&nbsp;↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
