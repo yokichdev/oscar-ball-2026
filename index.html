@@ -330,7 +330,6 @@
     let headerHeight = 0;
     let headerHidden = false;
     let directionOrigin = Math.max(0, scrollY);
-    let previousY = directionOrigin;
     let keepHeaderVisible = false;
     let headerHoldUntil = 0;
     let backToTopAfter = 0;
@@ -344,8 +343,6 @@
 
     function syncScroll() {
       const currentY = Math.max(0, scrollY);
-      const lastY = previousY;
-      previousY = currentY;
       if (!mobile.matches || keepHeaderVisible || currentY <= headerHoldUntil) {
         directionOrigin = currentY;
         setHeaderHidden(false);
@@ -357,7 +354,7 @@
         }
       } else {
         directionOrigin = Math.min(directionOrigin, currentY);
-        if (lastY <= headerHoldUntil || currentY - directionOrigin >= 12) {
+        if (currentY - Math.max(directionOrigin, headerHoldUntil) >= 12) {
           directionOrigin = currentY;
           setHeaderHidden(true);
         }
@@ -378,8 +375,8 @@
         document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
       }
 
-      // Begin hiding when the dress-code section reaches the bottom of the visible panel.
-      headerHoldUntil = Math.max(0, scrollY + dressSection.getBoundingClientRect().top - headerHeight);
+      // Keep the panel visible across the section boundary, even during a continuous swipe.
+      headerHoldUntil = Math.max(0, scrollY + dressSection.getBoundingClientRect().top + 24);
       backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
       syncScroll();
     }
