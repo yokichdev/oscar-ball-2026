@@ -321,7 +321,7 @@
     let headerHeight = 0;
     let headerOffset = 0;
     let previousY = Math.max(0, scrollY);
-    let headerPinTimer = null;
+    let keepHeaderVisible = false;
     let scrollFrame = null;
     let headerHoldUntil = 0;
     let backToTopAfter = 0;
@@ -339,7 +339,7 @@
       const currentY = Math.max(0, scrollY);
       const lastY = previousY;
       previousY = currentY;
-      if (!mobile.matches || headerPinTimer !== null || currentY <= headerHoldUntil) {
+      if (!mobile.matches || keepHeaderVisible || currentY <= headerHoldUntil) {
         setHeaderOffset(0);
       } else if (currentY !== lastY) {
         const delta = currentY - Math.max(lastY, headerHoldUntil);
@@ -378,9 +378,7 @@
     }
 
     function unpinHeader() {
-      if (headerPinTimer === null) return;
-      clearTimeout(headerPinTimer);
-      headerPinTimer = null;
+      keepHeaderVisible = false;
     }
 
     masthead.addEventListener('click', event => {
@@ -391,18 +389,13 @@
       // Keep space for the panel on links that land with it visible.
       if (hash === '#behavior' || hash === '#info') {
         setHeaderOffset(0);
-        headerPinTimer = setTimeout(unpinHeader, 1000);
+        keepHeaderVisible = true;
       }
     });
 
     syncLayout();
-    window.addEventListener('scroll', () => {
-      if (headerPinTimer !== null) {
-        clearTimeout(headerPinTimer);
-        headerPinTimer = setTimeout(unpinHeader, 180);
-      }
-      queueScroll();
-    }, { passive: true });
+    window.addEventListener('scroll', queueScroll, { passive: true });
+    window.addEventListener('pointerdown', unpinHeader, { passive: true });
     window.addEventListener('touchstart', unpinHeader, { passive: true });
     window.addEventListener('wheel', unpinHeader, { passive: true });
     window.addEventListener('popstate', unpinHeader);
