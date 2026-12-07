@@ -140,7 +140,12 @@
     @media (max-width: 640px) {
       :root { --header-height: 7rem; }
       .hero { min-block-size: calc(100svh - var(--header-height)); }
-      .masthead-panel { will-change: transform; }
+      .masthead-panel {
+        transform: translate3d(0, 0, 0);
+        transition: transform .18s ease-out;
+        will-change: transform;
+      }
+      .masthead.is-offscreen .masthead-panel { transform: translate3d(0, -100%, 0); }
       .masthead:has(:focus-visible) .masthead-panel { transform: none !important; }
       #dress { scroll-margin-block-start: calc(0px - var(--header-height)); }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
@@ -162,8 +167,7 @@
       .chapter:focus-within > .wrap { animation: none; }
       @media (max-width: 640px) {
         .chapter.is-arriving > .wrap { animation: none; }
-        .chapter.is-arriving > .wrap > h2 { animation: chapter-in .3s ease-out both; }
-      }
+        }
       [data-enter] .hero-copy { animation: headline-in .65s ease-out both; }
       @keyframes headline-in { from { opacity: .46; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     }
@@ -312,27 +316,23 @@
   <a class="back-to-top" href="#top" inert>Наверх <span aria-hidden="true">↑</span></a>
   <script>
     const masthead = document.querySelector('.masthead');
-    const mastheadPanel = document.querySelector('.masthead-panel');
     const hero = document.querySelector('.hero');
     const dressSection = document.getElementById('dress');
     const backToTop = document.querySelector('.back-to-top');
     const mobile = matchMedia('(max-width: 640px)');
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let headerHeight = 0;
-    let headerOffset = 0;
-    let previousY = Math.max(0, scrollY);
+    let headerHidden = false;
+    let directionOrigin = Math.max(0, scrollY);
+    let previousY = directionOrigin;
     let keepHeaderVisible = false;
-    let scrollFrame = null;
     let headerHoldUntil = 0;
     let backToTopAfter = 0;
     let backToTopVisible = false;
 
-    function setHeaderOffset(offset) {
-      const next = Math.min(headerHeight, Math.max(0, offset));
-      if (next === headerOffset) return;
-      headerOffset = next;
-      mastheadPanel.style.transform = next ? 'translate3d(0, ' + -next + 'px, 0)' : '';
-      masthead.classList.toggle('is-offscreen', headerHeight > 0 && headerOffset >= headerHeight);
+    function setHeaderHidden(hidden) {
+      if (hidden === headerHidden) return;
+      headerHidden = hidden;
+      masthead.classList.toggle('is-offscreen', hidden);
     }
 
     function syncScroll() {
@@ -340,11 +340,20 @@
       const lastY = previousY;
       previousY = currentY;
       if (!mobile.matches || keepHeaderVisible || currentY <= headerHoldUntil) {
-        setHeaderOffset(0);
-      } else if (currentY !== lastY) {
-        const delta = currentY - Math.max(lastY, headerHoldUntil);
-        const offset = reducedMotion.matches ? (delta > 0 ? headerHeight : 0) : headerOffset + delta;
-        setHeaderOffset(offset);
+        directionOrigin = currentY;
+        setHeaderHidden(false);
+      } else if (headerHidden) {
+        directionOrigin = Math.max(directionOrigin, currentY);
+        if (directionOrigin - currentY >= 12) {
+          directionOrigin = currentY;
+          setHeaderHidden(false);
+        }
+      } else {
+        directionOrigin = Math.min(directionOrigin, currentY);
+        if (lastY <= headerHoldUntil || currentY - directionOrigin >= 12) {
+          directionOrigin = currentY;
+          setHeaderHidden(true);
+        }
       }
 
       const show = currentY + 1 >= backToTopAfter;
@@ -355,26 +364,17 @@
       }
     }
 
-    function queueScroll() {
-      if (scrollFrame !== null) return;
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = null;
-        syncScroll();
-      });
-    }
-
     function syncLayout() {
       const measuredHeight = masthead.getBoundingClientRect().height;
       if (measuredHeight !== headerHeight) {
         headerHeight = measuredHeight;
         document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
-        setHeaderOffset(mobile.matches ? headerOffset : 0);
       }
 
       // Begin hiding when the dress-code section reaches the bottom of the visible panel.
       headerHoldUntil = Math.max(0, scrollY + dressSection.getBoundingClientRect().top - headerHeight);
       backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
-      queueScroll();
+      syncScroll();
     }
 
     function unpinHeader() {
@@ -388,13 +388,13 @@
       unpinHeader();
       // Keep space for the panel on links that land with it visible.
       if (hash === '#behavior' || hash === '#info') {
-        setHeaderOffset(0);
+        setHeaderHidden(false);
         keepHeaderVisible = true;
       }
     });
 
     syncLayout();
-    window.addEventListener('scroll', queueScroll, { passive: true });
+    window.addEventListener('scroll', syncScroll, { passive: true });
     window.addEventListener('pointerdown', unpinHeader, { passive: true });
     window.addEventListener('touchstart', unpinHeader, { passive: true });
     window.addEventListener('wheel', unpinHeader, { passive: true });
