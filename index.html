@@ -141,11 +141,9 @@
       :root { --header-height: 7rem; }
       .hero { min-block-size: calc(100svh - var(--header-height)); }
       .masthead-panel {
-        transform: translate3d(0, 0, 0);
-        transition: transform .18s ease-out;
+        transform: translate3d(0, var(--header-slide, 0px), 0);
         will-change: transform;
       }
-      .masthead.is-offscreen .masthead-panel { transform: translate3d(0, -100%, 0); }
       .masthead:has(:focus-visible) .masthead-panel { transform: none !important; }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
       .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .75rem; }
@@ -328,36 +326,22 @@
     const backToTop = document.querySelector('.back-to-top');
     const mobile = matchMedia('(max-width: 640px)');
     let headerHeight = 0;
-    let headerHidden = false;
-    let directionOrigin = Math.max(0, scrollY);
+    let headerOffset = 0;
+    let dressStart = 0;
     let keepHeaderVisible = false;
-    let headerHoldUntil = 0;
     let backToTopAfter = 0;
     let backToTopVisible = false;
 
-    function setHeaderHidden(hidden) {
-      if (hidden === headerHidden) return;
-      headerHidden = hidden;
-      masthead.classList.toggle('is-offscreen', hidden);
-    }
-
     function syncScroll() {
       const currentY = Math.max(0, scrollY);
-      if (!mobile.matches || keepHeaderVisible || currentY <= headerHoldUntil) {
-        directionOrigin = currentY;
-        setHeaderHidden(false);
-      } else if (headerHidden) {
-        directionOrigin = Math.max(directionOrigin, currentY);
-        if (directionOrigin - currentY >= 12) {
-          directionOrigin = currentY;
-          setHeaderHidden(false);
-        }
-      } else {
-        directionOrigin = Math.min(directionOrigin, currentY);
-        if (currentY - Math.max(directionOrigin, headerHoldUntil) >= 12) {
-          directionOrigin = currentY;
-          setHeaderHidden(true);
-        }
+      const offset = mobile.matches && !keepHeaderVisible
+        ? Math.min(headerHeight, Math.max(0, currentY + headerHeight - dressStart))
+        : 0;
+
+      if (offset !== headerOffset) {
+        headerOffset = offset;
+        masthead.style.setProperty('--header-slide', offset ? `-${offset}px` : '0px');
+        masthead.classList.toggle('is-offscreen', offset >= headerHeight);
       }
 
       const show = currentY + 1 >= backToTopAfter;
@@ -375,8 +359,7 @@
         document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
       }
 
-      // Keep the panel visible across the section boundary, even during a continuous swipe.
-      headerHoldUntil = Math.max(0, scrollY + dressSection.getBoundingClientRect().top + 24);
+      dressStart = scrollY + dressSection.getBoundingClientRect().top;
       backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
       syncScroll();
     }
@@ -392,7 +375,7 @@
 
       // Native smooth scrolling should land with the panel visible over every section.
       keepHeaderVisible = true;
-      setHeaderHidden(false);
+      syncScroll();
     });
 
     syncLayout();
