@@ -398,7 +398,9 @@
     window.addEventListener('pointerdown', unpinHeader, { passive: true });
     window.addEventListener('touchstart', unpinHeader, { passive: true });
     window.addEventListener('wheel', unpinHeader, { passive: true });
-    window.addEventListener('popstate', unpinHeader);
+    window.addEventListener('hashchange', () => {
+      if (location.hash !== '#behavior' && location.hash !== '#info') unpinHeader();
+    });
     window.addEventListener('resize', syncLayout);
     mobile.addEventListener('change', syncLayout);
     window.addEventListener('keydown', unpinHeader);
