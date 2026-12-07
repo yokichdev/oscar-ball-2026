@@ -138,6 +138,7 @@
       .hero { min-block-size: calc(100svh - var(--header-height)); }
       .masthead { transform: translate3d(0, var(--masthead-shift, 0px), 0); will-change: transform; }
       .masthead:has(:focus-visible) { transform: none; }
+      #dress { scroll-margin-block-start: calc(0px - var(--header-height)); }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
       .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .35rem; }
       .brand { justify-self: start; margin-block-end: .5rem; }
@@ -359,8 +360,8 @@
         setHeaderOffset(mobile.matches ? headerOffset : 0);
       }
 
-      // Keep navigation steady through the dress-code heading and the first lines beneath it.
-      headerHoldUntil = scrollY + dressHeading.getBoundingClientRect().bottom - headerHeight + 64;
+      // Leave enough scroll distance for the panel to clear before the dress-code heading.
+      headerHoldUntil = Math.max(0, scrollY + dressHeading.getBoundingClientRect().top - 2 * headerHeight - 8);
       backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
       queueScroll();
     }
@@ -373,7 +374,7 @@
     }
 
     document.addEventListener('click', event => {
-      if (!mobile.matches || reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
+      if (!mobile.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       const link = event.target.closest('a[href^="#"]');
@@ -385,8 +386,11 @@
       event.preventDefault();
       stopNavigation();
       const start = scrollY;
+      const hideHeader = hash === '#dress';
+      const targetPadding = hideHeader ? 0 : headerHeight;
+      const initialOffset = headerOffset;
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-      const end = hash === '#top' ? 0 : Math.min(maxScroll, Math.max(0, start + target.getBoundingClientRect().top - headerHeight));
+      const end = hash === '#top' ? 0 : Math.min(maxScroll, Math.max(0, start + target.getBoundingClientRect().top - targetPadding));
       if (location.hash !== hash) history.pushState(null, '', hash);
       const pointerActivation = event.detail > 0 || ['mouse', 'touch', 'pen'].includes(event.pointerType);
       if (hash === '#top' && pointerActivation) {
@@ -398,7 +402,14 @@
         focusTarget.focus({ preventScroll: true });
       }
 
-      if (Math.abs(end - start) < 1) return;
+      if (reducedMotion.matches || Math.abs(end - start) < 1) {
+        scrollTo(0, end);
+        previousY = scrollY;
+        setHeaderOffset(hideHeader ? headerHeight : 0);
+        syncScroll();
+        return;
+      }
+
       const duration = Math.min(1150, Math.max(480, 380 + Math.abs(end - start) * .26));
       const started = performance.now();
       document.documentElement.classList.add('is-navigating');
@@ -406,12 +417,19 @@
       function move(now) {
         const progress = Math.min(1, (now - started) / duration);
         const eased = progress * progress * (3 - 2 * progress);
-        scrollTo(0, start + (end - start) * eased);
+        const nextY = start + (end - start) * eased;
+        if (hideHeader) {
+          const offset = start <= headerHoldUntil
+            ? Math.max(initialOffset, nextY - headerHoldUntil)
+            : initialOffset + (headerHeight - initialOffset) * Math.min(1, eased * 2);
+          setHeaderOffset(offset);
+        }
+        scrollTo(0, nextY);
         if (progress < 1) {
           navigationFrame = requestAnimationFrame(move);
         } else {
           previousY = scrollY;
-          setHeaderOffset(0);
+          setHeaderOffset(hideHeader ? headerHeight : 0);
           stopNavigation();
           syncScroll();
         }
