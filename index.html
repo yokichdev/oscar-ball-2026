@@ -134,13 +134,14 @@
       .bar { min-height: 3.65rem; }
     }
     @media (max-width: 640px) {
-      :root { --header-height: 5.75rem; }
+      :root { --header-height: 6.5rem; }
       .hero { min-block-size: calc(100svh - var(--header-height)); }
-      .masthead { transform: translateY(var(--masthead-shift, 0px)); }
+      .masthead { transform: translate3d(0, var(--masthead-shift, 0px), 0); will-change: transform; }
       .masthead:has(:focus-visible) { transform: none; }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
-      .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .2rem; }
-      .brand { justify-self: start; }
+      .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .35rem; }
+      .brand { justify-self: start; margin-block-end: .5rem; }
+      .brand-mark { width: 35px; height: auto; }
       .bar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; border-top: 1px solid #6f4850; }
       .bar nav a { justify-content: center; padding-inline: .15rem; text-align: center; font-size: .79rem; white-space: nowrap; }
       .nav-full { display: none; }
@@ -301,7 +302,7 @@
   <script>
     const masthead = document.querySelector('.masthead');
     const hero = document.querySelector('.hero');
-    const firstChapter = document.getElementById('dress');
+    const dressHeading = document.getElementById('dress-title');
     const backToTop = document.querySelector('.back-to-top');
     const mobile = matchMedia('(max-width: 640px)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -309,34 +310,59 @@
     let headerOffset = 0;
     let previousY = Math.max(0, scrollY);
     let navigationFrame = null;
+    let scrollFrame = null;
+    let headerHoldUntil = 0;
+    let backToTopAfter = 0;
+    let backToTopVisible = false;
 
     function setHeaderOffset(offset) {
-      headerOffset = Math.min(headerHeight, Math.max(0, offset));
+      const next = Math.min(headerHeight, Math.max(0, offset));
+      if (next === headerOffset) return;
+      headerOffset = next;
       masthead.style.setProperty('--masthead-shift', -headerOffset + 'px');
       masthead.classList.toggle('is-offscreen', headerHeight > 0 && headerOffset >= headerHeight);
     }
 
     function syncScroll() {
       const currentY = Math.max(0, scrollY);
-      const delta = currentY - previousY;
+      const lastY = previousY;
       previousY = currentY;
-      if (!mobile.matches || firstChapter.getBoundingClientRect().top >= headerHeight - 1) {
+      if (!mobile.matches || currentY <= headerHoldUntil) {
         setHeaderOffset(0);
-      } else if (navigationFrame === null && delta !== 0) {
+      } else if (navigationFrame === null && currentY !== lastY) {
+        const delta = currentY - Math.max(lastY, headerHoldUntil);
         const offset = reducedMotion.matches ? (delta > 0 ? headerHeight : 0) : headerOffset + delta;
         setHeaderOffset(offset);
       }
 
-      const show = hero.getBoundingClientRect().bottom <= headerHeight;
-      backToTop.classList.toggle('is-visible', show);
-      backToTop.inert = !show;
+      const show = currentY + 1 >= backToTopAfter;
+      if (show !== backToTopVisible) {
+        backToTopVisible = show;
+        backToTop.classList.toggle('is-visible', show);
+        backToTop.inert = !show;
+      }
+    }
+
+    function queueScroll() {
+      if (scrollFrame !== null) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = null;
+        syncScroll();
+      });
     }
 
     function syncLayout() {
-      headerHeight = masthead.offsetHeight;
-      document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
-      setHeaderOffset(mobile.matches ? headerOffset : 0);
-      syncScroll();
+      const measuredHeight = masthead.getBoundingClientRect().height;
+      if (measuredHeight !== headerHeight) {
+        headerHeight = measuredHeight;
+        document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
+        setHeaderOffset(mobile.matches ? headerOffset : 0);
+      }
+
+      // Keep navigation steady through the dress-code heading and the first lines beneath it.
+      headerHoldUntil = scrollY + dressHeading.getBoundingClientRect().bottom - headerHeight + 64;
+      backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
+      queueScroll();
     }
 
     function stopNavigation() {
@@ -395,7 +421,7 @@
     });
 
     syncLayout();
-    window.addEventListener('scroll', syncScroll, { passive: true });
+    window.addEventListener('scroll', queueScroll, { passive: true });
     window.addEventListener('touchstart', stopNavigation, { passive: true });
     window.addEventListener('wheel', stopNavigation, { passive: true });
     window.addEventListener('popstate', stopNavigation);
@@ -407,6 +433,7 @@
       const resize = new ResizeObserver(syncLayout);
       resize.observe(masthead);
       resize.observe(hero);
+      resize.observe(dressHeading);
     }
 
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
