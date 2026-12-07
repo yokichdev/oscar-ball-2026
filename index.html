@@ -396,13 +396,18 @@
     });
 
     syncLayout();
-    window.addEventListener('scroll', queueScroll, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (headerPinTimer !== null) {
+        clearTimeout(headerPinTimer);
+        headerPinTimer = setTimeout(unpinHeader, 180);
+      }
+      queueScroll();
+    }, { passive: true });
     window.addEventListener('touchstart', unpinHeader, { passive: true });
     window.addEventListener('wheel', unpinHeader, { passive: true });
     window.addEventListener('popstate', unpinHeader);
     window.addEventListener('resize', syncLayout);
     mobile.addEventListener('change', syncLayout);
-    document.addEventListener('scrollend', unpinHeader);
     window.addEventListener('keydown', unpinHeader);
 
     if ('ResizeObserver' in window) {
