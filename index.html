@@ -162,14 +162,22 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      .chapter.is-arriving > .wrap { animation: chapter-in .4s ease-out both; }
-      @keyframes chapter-in { from { opacity: .66; } to { opacity: 1; } }
-      .chapter:focus-within > .wrap { animation: none; }
-      @media (max-width: 640px) {
-        .chapter.is-arriving > .wrap { animation: none; }
-        }
-      [data-enter] .hero-copy { animation: headline-in .65s ease-out both; }
-      @keyframes headline-in { from { opacity: .46; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      [data-enter] .hero-copy { animation: headline-in .58s cubic-bezier(.2, .65, .3, 1) both; }
+      .poster img.is-arriving { animation: photo-in .62s cubic-bezier(.2, .65, .3, 1) both; }
+      .chapter h2.is-arriving, .chapter-copy > .is-arriving { animation: text-in .36s ease-out both; }
+
+      @keyframes headline-in {
+        from { opacity: .56; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes photo-in {
+        from { opacity: .68; transform: scale(1.02); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes text-in {
+        from { opacity: .62; }
+        to { opacity: 1; }
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       .back-to-top { transform: none; }
@@ -412,16 +420,17 @@
       resize.observe(dressSection);
     }
 
-    if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
       const appearances = new IntersectionObserver((entries, observer) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           entry.target.classList.add('is-arriving');
           observer.unobserve(entry.target);
         }
-      }, { threshold: 0.12 });
+      }, { rootMargin: '0px 0px -16px 0px', threshold: .12 });
 
-      document.querySelectorAll('.chapter').forEach(section => appearances.observe(section));
+      document.querySelectorAll('.poster img, .chapter h2, .chapter-copy > :first-child')
+        .forEach(element => appearances.observe(element));
     }
   </script>
 </body>
