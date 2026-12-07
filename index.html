@@ -147,7 +147,6 @@
       }
       .masthead.is-offscreen .masthead-panel { transform: translate3d(0, -100%, 0); }
       .masthead:has(:focus-visible) .masthead-panel { transform: none !important; }
-      #dress { scroll-margin-block-start: calc(0px - var(--header-height)); }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
       .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .75rem; }
       .brand { justify-self: start; margin-block-end: .5rem; }
@@ -392,26 +391,28 @@
     masthead.addEventListener('click', event => {
       if (!mobile.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const hash = event.target.closest('a')?.hash;
-      unpinHeader();
-      // Keep space for the panel on links that land with it visible.
-      if (hash === '#behavior' || hash === '#info') {
-        setHeaderHidden(false);
-        keepHeaderVisible = true;
-      }
+      if (!event.target.closest('nav a[href^="#"]')) return;
+
+      // Native smooth scrolling should land with the panel visible over every section.
+      keepHeaderVisible = true;
+      setHeaderHidden(false);
     });
 
     syncLayout();
     window.addEventListener('scroll', syncScroll, { passive: true });
-    window.addEventListener('pointerdown', unpinHeader, { passive: true });
-    window.addEventListener('touchstart', unpinHeader, { passive: true });
-    window.addEventListener('wheel', unpinHeader, { passive: true });
-    window.addEventListener('hashchange', () => {
-      if (location.hash !== '#behavior' && location.hash !== '#info') unpinHeader();
+    window.addEventListener('touchmove', event => {
+      if (event.touches.length === 1) unpinHeader();
+    }, { passive: true });
+    window.addEventListener('wheel', event => {
+      if (event.deltaY && !event.ctrlKey) unpinHeader();
+    }, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) {
+        unpinHeader();
+      }
     });
     window.addEventListener('resize', syncLayout);
     mobile.addEventListener('change', syncLayout);
-    window.addEventListener('keydown', unpinHeader);
 
     if ('ResizeObserver' in window) {
       const resize = new ResizeObserver(syncLayout);
