@@ -327,6 +327,7 @@
     const mobile = matchMedia('(max-width: 640px)');
     let headerHeight = 0;
     let headerOffset = 0;
+    let previousY = Math.max(0, scrollY);
     let dressStart = 0;
     let keepHeaderVisible = false;
     let backToTopAfter = 0;
@@ -334,8 +335,12 @@
 
     function syncScroll() {
       const currentY = Math.max(0, scrollY);
+      const distance = currentY - previousY;
+      previousY = currentY;
+      // The section edge limits how far the panel can move offscreen.
+      const maxOffset = Math.min(headerHeight, Math.max(0, currentY + headerHeight - dressStart));
       const offset = mobile.matches && !keepHeaderVisible
-        ? Math.min(headerHeight, Math.max(0, currentY + headerHeight - dressStart))
+        ? Math.min(maxOffset, Math.max(0, headerOffset + distance))
         : 0;
 
       if (offset !== headerOffset) {
