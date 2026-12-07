@@ -134,13 +134,13 @@
       .bar { min-height: 3.65rem; }
     }
     @media (max-width: 640px) {
-      :root { --header-height: 6.5rem; }
+      :root { --header-height: 7rem; }
       .hero { min-block-size: calc(100svh - var(--header-height)); }
       .masthead { transform: translate3d(0, var(--masthead-shift, 0px), 0); will-change: transform; }
       .masthead:has(:focus-visible) { transform: none; }
       #dress { scroll-margin-block-start: calc(0px - var(--header-height)); }
       .masthead.is-offscreen:not(:has(:focus-visible)) { pointer-events: none; }
-      .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .35rem; }
+      .bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block-start: .75rem; }
       .brand { justify-self: start; margin-block-end: .5rem; }
       .brand-mark { width: 35px; height: auto; }
       .bar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; border-top: 1px solid #6f4850; }
@@ -303,7 +303,7 @@
   <script>
     const masthead = document.querySelector('.masthead');
     const hero = document.querySelector('.hero');
-    const dressHeading = document.getElementById('dress-title');
+    const dressSection = document.getElementById('dress');
     const backToTop = document.querySelector('.back-to-top');
     const mobile = matchMedia('(max-width: 640px)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -360,8 +360,8 @@
         setHeaderOffset(mobile.matches ? headerOffset : 0);
       }
 
-      // Leave enough scroll distance for the panel to clear before the dress-code heading.
-      headerHoldUntil = Math.max(0, scrollY + dressHeading.getBoundingClientRect().top - 2 * headerHeight - 8);
+      // Begin hiding when the dress-code section reaches the bottom of the visible panel.
+      headerHoldUntil = Math.max(0, scrollY + dressSection.getBoundingClientRect().top - headerHeight);
       backToTopAfter = scrollY + hero.getBoundingClientRect().bottom - headerHeight;
       queueScroll();
     }
@@ -451,7 +451,7 @@
       const resize = new ResizeObserver(syncLayout);
       resize.observe(masthead);
       resize.observe(hero);
-      resize.observe(dressHeading);
+      resize.observe(dressSection);
     }
 
     if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
